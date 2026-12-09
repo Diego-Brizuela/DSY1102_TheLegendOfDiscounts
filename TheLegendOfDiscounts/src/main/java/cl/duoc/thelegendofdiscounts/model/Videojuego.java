@@ -75,9 +75,16 @@ public abstract class Videojuego {
     public void setClasificacion(String clasificacion) {
         if (clasificacion == null){
             throw new IllegalArgumentException("La clasificacion es obligatoria");
-        } else if (clasificacion.trim().length()==0) {
-            throw new IllegalArgumentException("La clasificacion no debe estar vacía");
         }
+
+        if (!clasificacion.equals("E") &&
+            !clasificacion.equals("E10+") &&
+            !clasificacion.equals("T") &&
+            !clasificacion.equals("M") &&
+            !clasificacion.equals("AO")){
+            throw new IllegalArgumentException("Clasificacion no válida");
+        }
+
         this.clasificacion = clasificacion;
     }
 

@@ -1,9 +1,9 @@
-package cl.duoc.thelegendofdiscounts;
+package cl.duoc.thelegendofdiscounts.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-public class HelloController {
+public class VideojuegoController {
     @FXML
     private Label welcomeText;
 
