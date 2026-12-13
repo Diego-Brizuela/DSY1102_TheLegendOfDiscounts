@@ -95,13 +95,6 @@ public class Proveedor {
 
     @Override
     public String toString() {
-        return "Proveedor{" +
-                "idProveedor=" + idProveedor +
-                ", nombre='" + nombre + '\'' +
-                ", correo='" + correo + '\'' +
-                ", telefono='" + telefono + '\'' +
-                ", tipo='" + tipo + '\'' +
-                ", activo=" + activo +
-                '}';
+        return nombre;
     }
 }

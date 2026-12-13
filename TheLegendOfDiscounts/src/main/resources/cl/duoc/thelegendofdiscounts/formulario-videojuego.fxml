@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="620.0" spacing="14.0"
+      styleClass="dialog-pane"
+      xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.thelegendofdiscounts.controller.FormularioVideojuegoController">
+
+   <padding>
+      <Insets bottom="22.0" left="26.0" right="26.0" top="22.0"/>
+   </padding>
+
+   <Label fx:id="lblTituloFormulario"
+          styleClass="title-label"
+          text="Registrar Videojuego"/>
+
+   <GridPane hgap="12.0" vgap="10.0">
+
+      <columnConstraints>
+         <ColumnConstraints minWidth="150.0"/>
+         <ColumnConstraints hgrow="ALWAYS"/>
+      </columnConstraints>
+
+      <Label text="Código:" styleClass="field-label"
+             GridPane.rowIndex="0"/>
+      <TextField fx:id="txtCodigo" promptText="VG-00001"
+                 GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+      <Label text="Nombre:" styleClass="field-label"
+             GridPane.rowIndex="1"/>
+      <TextField fx:id="txtTitulo"
+                 GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+      <Label text="Precio base ($):" styleClass="field-label"
+             GridPane.rowIndex="2"/>
+      <TextField fx:id="txtPrecioBase"
+                 GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+      <Label text="Clasificación ESRB:" styleClass="field-label"
+             GridPane.rowIndex="3"/>
+      <ComboBox fx:id="cmbClasificacion" maxWidth="Infinity"
+                GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+      <Label text="Género:" styleClass="field-label"
+             GridPane.rowIndex="4"/>
+      <TextField fx:id="txtGenero"
+                 GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+      <Label text="Plataforma:" styleClass="field-label"
+             GridPane.rowIndex="5"/>
+      <TextField fx:id="txtPlataforma"
+                 GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+      <Label text="Fecha de lanzamiento:" styleClass="field-label"
+             GridPane.rowIndex="6"/>
+      <DatePicker fx:id="dpFechaLanzamiento" maxWidth="Infinity"
+                  GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+      <Label text="Contenido adicional:" styleClass="field-label"
+             GridPane.rowIndex="7"/>
+      <CheckBox fx:id="chkTieneDLC" text="Tiene DLC"
+                styleClass="field-label"
+                GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+      <Label text="Estado:" styleClass="field-label"
+             GridPane.rowIndex="8"/>
+      <ComboBox fx:id="cmbEstado" maxWidth="Infinity"
+                GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+
+      <Label text="Tipo de videojuego:" styleClass="field-label"
+             GridPane.rowIndex="9"/>
+      <ComboBox fx:id="cmbTipo" maxWidth="Infinity"
+                onAction="#handleCambioTipo"
+                GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+
+      <Label text="Proveedor:" styleClass="field-label"
+             GridPane.rowIndex="10"/>
+      <ComboBox fx:id="cmbProveedor" maxWidth="Infinity"
+                GridPane.columnIndex="1" GridPane.rowIndex="10"/>
+
+   </GridPane>
+
+   <Separator/>
+
+   <HBox spacing="14.0">
+
+      <VBox fx:id="paneIndividual" spacing="8.0"
+            styleClass="section-card" HBox.hgrow="ALWAYS">
+
+         <Label text="Datos Individual"
+                styleClass="section-title"/>
+
+         <Label text="Horas de juego:"
+                styleClass="field-label"/>
+
+         <TextField fx:id="txtDuracionHoras"
+                    promptText="Ej: 45"/>
+
+         <Label text="Tipo de campaña:"
+                styleClass="field-label"/>
+
+         <ComboBox fx:id="cmbTipoCampana"
+                   maxWidth="Infinity"/>
+
+      </VBox>
+
+      <VBox fx:id="paneMultijugador" spacing="8.0"
+            styleClass="section-card" HBox.hgrow="ALWAYS">
+
+         <Label text="Datos Multijugador"
+                styleClass="section-title"/>
+
+         <Label text="Cantidad de jugadores:"
+                styleClass="field-label"/>
+
+         <TextField fx:id="txtMaxJugadores"
+                    promptText="Ej: 8"/>
+
+         <Label text="Modalidad:"
+                styleClass="field-label"/>
+
+         <ComboBox fx:id="cmbModoOnline"
+                   maxWidth="Infinity"/>
+
+      </VBox>
+
+   </HBox>
+
+   <HBox alignment="CENTER_RIGHT" spacing="12.0">
+
+      <Button text="Cancelar"
+              onAction="#handleCancelar"
+              styleClass="btn-secondary"/>
+
+      <Button text="Guardar"
+              onAction="#handleGuardar"
+              styleClass="btn-primary"/>
+
+   </HBox>
+
+   <stylesheets>
+      <URL value="@../../../estilos.css"/>
+   </stylesheets>
+
+</VBox>
